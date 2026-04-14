@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #5a0f1d;
+        color: white;
+        overflow-x: hidden;
+    }
+
+    .lock-screen {
+        display: flex;
+        height: 100vh;
+    }
+
+    .left-side {
+        width: 50%;
+        background-image: url('https://images.unsplash.com/photo-1517849845537-4d257902454a');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .right-side {
+        width: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        background: #6d1022;
+    }
+
+    input {
+        padding: 12px;
+        width: 220px;
+        border: none;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        background: white;
+        color: #5a0f1d;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        opacity: 0.9;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .content {
+        text-align: center;
+        padding: 40px;
+        background: #5a0f1d;
+        min-height: 100vh;
+    }
+
+    .gallery {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+
+    .gallery img {
+        width: 250px;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 0 15px rgba(255,255,255,0.2);
+    }
+
+    .love-text {
+        margin-top: 40px;
+        font-size: 22px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.8;
+    }
+</style>
+</head>
+<body>
+
+<div id="lockScreen" class="lock-screen">
+    <div class="left-side"></div>
+
+    <div class="right-side">
+        <h1>Enter Password ❤️</h1>
+        <input type="password" id="passwordInput" placeholder="Enter password">
+        <button onclick="checkPassword()">Unlock</button>
+        <p id="errorMsg"></p>
+    </div>
+</div>
+
+<div id="mainContent" class="hidden content">
+    <h1>Welcome My Love ❤️</h1>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d" alt="puppy couple">
+        <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006" alt="kitten couple">
+        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b" alt="cute puppy">
+    </div>
+
+    <div class="love-text">
+        I love you so much and I have been clingy very much,<br>
+        but that is just all my love and I become sad when you are busy or lazy, alabiyu na yr.<br><br>
+        <b>I love you.</b><br>
+        — yours, Kunal ❤️
+    </div>
+</div>
+
+<script>
+function checkPassword() {
+    let password = document.getElementById("passwordInput").value;
+    
+    if (password === "1709") {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainContent").classList.remove("hidden");
+    } else {
+        document.getElementById("errorMsg").innerText = "Wrong password. Access denied ❌";
+    }
+}
+</script>
+
+</body>
+</html>
